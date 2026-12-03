@@ -16,7 +16,7 @@ flowchart TD
 
 ## Organização proposta (código ainda não criado)
 ```
-shopee-price-monitor/
+marketplace-price-monitor/
   README.md
   AGENTS.md
   docs/
@@ -43,8 +43,8 @@ shopee-price-monitor/
 ## Pipeline
 1. Criar identificador do lote, registrar início e carregar lista monitorada.
 2. Consultar API em páginas permitidas, com timeout, limite de tentativas e backoff. Não interpretar falha como preço zero.
-3. Validar contrato, normalizar campos e registrar observações com timestamp UTC e centavos inteiros.
-4. Calcular quedas apenas para observações recentes e válidas do lote; mediana e mínimo histórico sem incluir preço atual.
+3. Normalizar os dados da Shopee na fronteira da coleta. Identificar cada oferta por origem, loja, item e variante ou identificador explícito da base de preço. Registrar observações com timestamp UTC e centavos inteiros. A chave proposta para `products` passa a incluir a origem do marketplace. O mapeamento dos identificadores depende da T03 e será refletido no esquema na T06.
+4. Validar o registro atual do lote antes de buscar referências. Comparar apenas observações da mesma oferta, moeda e base de preço. Excluir o preço atual da mediana e do mínimo histórico.
 5. Aplicar regras, obter link afiliado e inserir candidato na fila persistente.
 6. Em dry-run gerar prévia; em modo autorizado enviar ao Telegram, registrar resposta e identificador da mensagem.
 7. Finalizar lote com contadores e erros. Reexecução deve retomar sem duplicar registros.

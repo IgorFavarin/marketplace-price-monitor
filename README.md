@@ -1,12 +1,12 @@
-# Shopee Price Monitor
+# marketplace-price-monitor
 
 Versão de planejamento 0.1 — 02/12/2026. Nenhuma implementação iniciada.
 
 ## Objetivo
-Construir uma aplicação Python que coleta preços diariamente na Shopee Brasil, mantém histórico em SQL, identifica quedas relevantes e publica ofertas com links de afiliado em canais próprios. Objetivo duplo: monetização por comissões e portfólio de engenharia/análise de dados. O desenvolvedor dispõe de 15 h/semana e quer aprender, participando das decisões e implementação.
+Construir uma aplicação Python que coleta preços diariamente, mantém histórico em SQL e identifica quedas relevantes com base nos preços observados. A Shopee Brasil é a primeira origem e o Telegram é o primeiro canal. O projeto tem três objetivos: aprender Python e SQL, construir um portfólio profissional na área de dados e avaliar a monetização por comissões de afiliado. O desenvolvedor participa das decisões e da implementação com 15 h/semana.
 
 ## Escopo inicial
-100 produtos como meta inicial, SQLite, uma coleta diária, Telegram, deduplicação, logs e agendamento. WhatsApp, dashboard, outros marketplaces e coleta horária ficam para etapas posteriores. Acesso à API é dependência externa ainda não validada.
+100 anúncios como meta inicial, SQLite, uma coleta diária, Telegram, deduplicação, logs e agendamento. A demonstração local usa fixtures e gera prévias em `dry-run`. O piloto privado depende de acesso oficial à Shopee, permissões verificadas, link rastreável e autorização explícita de envio. WhatsApp, dashboard, outros marketplaces e coleta horária ficam para etapas posteriores.
 
 ## Documentação
 - [AGENTS.md](AGENTS.md): instruções para Codex.
@@ -20,4 +20,4 @@ Construir uma aplicação Python que coleta preços diariamente na Shopee Brasil
 - [Decisões e contexto](docs/DECISIONS.md)
 
 ## Início
-Abra esta pasta no VS Code, instale a extensão oficial Codex e autentique-se. Leia AGENTS.md e solicite a preparação da tarefa T01 do roadmap, sem implementar tudo de uma vez. Solicite acesso à API Shopee em paralelo. Não coloque credenciais no Git.
+Leia AGENTS.md e acompanhe o estado das tarefas no roadmap. A solicitação de acesso à API Shopee já foi enviada e aguarda aprovação. Mantenha credenciais fora do Git.

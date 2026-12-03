@@ -7,7 +7,7 @@ Disponibilidade: 15h/semana. MVP estimado 45–60h (3–4 semanas); operação m
 | 1 | T01 validar escopo/documentos 3h; T02 ambiente/Git 3h; T03 pesquisa e acesso API 5h; T04 fixtures/contrato 4h | 15 | Viabilidade e primeira consulta ou mock |
 | 2 | T05 extrator/paginação 5h; T06 schema/repositório 5h; T07 transformação/ETL 5h | 15 | Coleta persistida e reproduzível |
 | 3 | T08 comparação SQL 5h; T09 regras/mediana 5h; T10 deduplicação/outbox 5h | 15 | Candidatos válidos no dry-run |
-| 4 | T11 links 4h; T12 Telegram 4h; T13 integração/agendamento local 4h; T14 smoke tests 3h | 15 | MVP em canal de teste |
+| 4 | T11 links 4h; T12 Telegram 4h; T13 integração/agendamento local 4h; T14 smoke tests 3h | 15 | Demonstração local e piloto privado se as condições estiverem atendidas |
 | 5 | T15 testes de falhas 6h; T16 logs/segurança 5h; T17 revisão 4h | 15 | Pipeline robusto |
 | 6 | T18 deploy 6h; T19 backup/monitoramento 5h; T20 piloto 4h | 15 | Operação contínua |
 | 7 | T21 dashboard 10h; T22 métricas 5h | 15 | Visibilidade operacional |
@@ -21,8 +21,16 @@ Disponibilidade: 15h/semana. MVP estimado 45–60h (3–4 semanas); operação m
 - T15–20: testes de timeout, rate limit, falha parcial, reinício e restauração de backup; piloto supervisionado.
 - T21–25: dashboard e conversões apenas se APIs permitirem; custos e métricas documentados.
 
-## Estado inicial
-- [ ] T01 a T04 — Sprint 1
+## Marcos do MVP
+
+- **Demonstração local.** Executar o fluxo com fixtures, persistir histórico no SQLite, reproduzir os casos de aceitação, gerar prévia em `dry-run` e reexecutar o lote sem duplicar observações ou candidatos.
+- **Piloto privado.** Confirmar acesso e contrato da Shopee, permissões de retenção e divulgação, elegibilidade e link rastreável. Verificar os critérios de preço e histórico com dados reais e enviar uma mensagem ao canal privado somente com autorização explícita.
+
+## Estado
+- [x] T01 — Escopo e critérios documentados
+- [x] T02 — Ambiente local e Git verificados. O terminal do VS Code usa a `.venv` com Python 3.13.7. SQLite 3.50.4 retornou `1` em uma consulta em memória. O Git ignora `.venv` e `.env`, e `main` acompanha `origin/main`.
+- [ ] T03 — A solicitação de acesso à API Shopee está em análise. A consulta real e a confirmação do contrato dependem da aprovação.
+- [x] T04 — Formato interno e resultados esperados documentados em [Requisitos](REQUIREMENTS.md). Quatro fixtures sintéticas verificadas com `python -m json.tool`: preço válido, preço ausente, variante divergente e timeout de coleta.
 - [ ] T05 a T07 — Sprint 2
 - [ ] T08 a T10 — Sprint 3
 - [ ] T11 a T14 — Sprint 4

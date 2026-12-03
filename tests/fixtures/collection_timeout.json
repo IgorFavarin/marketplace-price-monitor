@@ -1,0 +1,8 @@
+{
+  "marketplace": "shopee_br",
+  "shop_id": "shop-001",
+  "item_id": "item-001",
+  "attempted_at": "2026-12-03T12:00:00Z",
+  "status": "failed",
+  "error_type": "timeout"
+}

@@ -1,0 +1,11 @@
+{
+  "marketplace": "shopee_br",
+  "shop_id": "shop-001",
+  "item_id": "item-001",
+  "variant_key": "white",
+  "price_basis": "variant_price",
+  "currency": "BRL",
+  "price_cents": 13590,
+  "collected_at": "2026-12-03T12:00:00Z",
+  "availability": "available"
+}
